@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Especies del Huerto | BioLink UABC</title>
+  <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69af334cd17480f00aa088a8/a093b3dfd_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="especies">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container container--narrow">
+        <span class="pill">🌿 Catálogo botánico</span>
+        <h1 class="display">Especies del Huerto</h1>
+        <p class="lead">Explora las plantas que cultivamos. Cada especie tiene una ficha con información botánica completa y código QR en el huerto.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input type="search" id="plantSearch" class="search-input" placeholder="Buscar por nombre, especie o familia..." autocomplete="off" />
+        </div>
+        <div id="plantsGrid" class="plants-grid"></div>
+        <div id="plantsEmpty" class="empty-state" hidden>
+          <i data-lucide="flower-2"></i>
+          <p>No se encontraron especies con ese criterio.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>mountPlantsGrid("plantsGrid");</script>
+</body>
+</html>

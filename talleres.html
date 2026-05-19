@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talleres | BioLink UABC</title>
+  <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69af334cd17480f00aa088a8/a093b3dfd_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="talleres" class="page-talleres">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill"><i data-lucide="play-circle" style="width:14px;height:14px"></i> Talleres Rápidos del Huerto</span>
+        <h1 class="display">Aprende en minutos</h1>
+        <p class="lead">Videos cortos para inspirarte y aprender a cultivar desde cero.</p>
+        <div class="filter-bar" id="filterBar" style="margin-top:2rem">
+          <button type="button" class="filter-btn is-active" data-filter="Todos">Todos</button>
+          <button type="button" class="filter-btn" data-filter="Plantación">Plantación</button>
+          <button type="button" class="filter-btn" data-filter="Mantenimiento">Mantenimiento</button>
+          <button type="button" class="filter-btn" data-filter="Limpieza">Limpieza</button>
+          <button type="button" class="filter-btn" data-filter="Sostenibilidad">Sostenibilidad</button>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="video-grid" id="workshopsGrid"></div>
+        <div class="cta-panel reveal">
+          <h2>¿Listo para poner manos a la obra?</h2>
+          <p>Aplica lo que aprendiste participando en las jornadas del huerto.</p>
+          <div class="btn-group" style="justify-content:center">
+            <a href="jornadas.html" class="btn btn-dark">Ver jornadas próximas <i data-lucide="arrow-right"></i></a>
+            <a href="voluntariado.html" class="btn btn-ghost"><i data-lucide="user-plus"></i> Unirse como voluntario</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>mountWorkshopsGrid("workshopsGrid");</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jornadas | BioLink UABC</title>
+  <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69af334cd17480f00aa088a8/a093b3dfd_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="jornadas">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container container--narrow">
+        <span class="pill">🧹 Jornadas comunitarias</span>
+        <h1 class="display">Jornadas de Limpieza y Mantenimiento</h1>
+        <p class="lead">Únete a las jornadas del huerto. Cada evento cuenta como horas de voluntariado verificadas para tu expediente académico.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="growth-panel reveal" style="margin-bottom:2.5rem;padding:1.75rem">
+          <h2 style="font-family:var(--font-display);font-size:1.25rem;color:var(--g-900);margin-bottom:0.5rem">El huerto necesita tus manos</h2>
+          <p class="mb-0" style="margin:0;color:var(--muted)">Estamos en etapa de construcción. Cada jornada suma horas de voluntariado registradas en el sistema de seguimiento BioLink.</p>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>mountEventsGrid("eventsGrid");</script>
+</body>
+</html>

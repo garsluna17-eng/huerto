@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voluntariado | BioLink UABC</title>
+  <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69af334cd17480f00aa088a8/a093b3dfd_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="voluntariado">
+  <div id="site-header"></div>
+  <main>
+    <section class="volunteer-hero">
+      <div class="container container--narrow">
+        <span class="pill pill--glass">Programa de voluntariado</span>
+        <h1>Únete al Huerto</h1>
+        <p class="lead lead--light" style="margin:0 auto">
+          Forma parte de nuestro equipo. Aprende agricultura sostenible, acumula horas de servicio comunitario y contribuye al medio ambiente del campus.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-card reveal">
+            <i data-lucide="award"></i>
+            <h3>Servicio comunitario</h3>
+            <p>Horas válidas para tu expediente académico, registradas y verificadas.</p>
+          </div>
+          <div class="benefit-card reveal">
+            <i data-lucide="users"></i>
+            <h3>Trabajo en equipo</h3>
+            <p>Colabora con estudiantes de diferentes carreras en un objetivo común.</p>
+          </div>
+          <div class="benefit-card reveal">
+            <i data-lucide="clock"></i>
+            <h3>Horarios flexibles</h3>
+            <p>Elige el horario que mejor se adapte a tu disponibilidad.</p>
+          </div>
+        </div>
+
+        <div class="section-header reveal">
+          <h2 class="display" style="font-size:1.5rem">Calendario de actividades</h2>
+        </div>
+        <ul class="schedule-list reveal" id="scheduleList"></ul>
+
+        <div class="section-header reveal" style="margin-top:3rem;text-align:center">
+          <h2 class="display" style="font-size:1.5rem">Formulario de inscripción</h2>
+          <p class="lead mx-auto">Completa tus datos y te contactaremos para tu primera jornada.</p>
+        </div>
+        <form class="form-card reveal" id="volunteerForm">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="matricula">Matrícula *</label>
+              <input type="text" id="matricula" name="matricula" required placeholder="12345678" />
+            </div>
+            <div class="form-group">
+              <label for="carrera">Carrera</label>
+              <input type="text" id="carrera" name="carrera" placeholder="Ej. Contaduría" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Correo institucional *</label>
+            <input type="email" id="email" name="email" required placeholder="nombre@uabc.edu.mx" />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="686 000 0000" />
+          </div>
+          <div class="form-group">
+            <label for="disponibilidad">Disponibilidad</label>
+            <select id="disponibilidad" name="disponibilidad">
+              <option value="">Seleccionar horario</option>
+              <option>Lunes 9:00 – 11:00</option>
+              <option>Miércoles 10:00 – 12:00</option>
+              <option>Viernes 8:00 – 10:00</option>
+              <option>Sábados (quincenal)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-dark" style="width:100%">
+            <i data-lucide="user-plus"></i> Inscribirme como voluntario
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div id="formToast" class="form-toast" hidden>¡Inscripción enviada! Te contactaremos pronto.</div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById("scheduleList").innerHTML = HUERTO_DATA.schedule
+      .map(
+        (s) =>
+          `<li><span class="schedule-day">${s.day}</span><span class="schedule-time">${s.time}</span><span class="schedule-activity">${s.activity} · ${s.place}</span></li>`
+      )
+      .join("");
+  </script>
+</body>
+</html>
