@@ -10,15 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body data-page="talleres" class="page-talleres">
+<body data-page="talleres" class="page-talleres has-hero-nav">
   <div id="site-header"></div>
   <main>
     <section class="page-hero">
+      <div class="page-hero__bg">
+        <img src="https://images.unsplash.com/photo-1592421994-80ab0e50a06b?auto=format&fit=crop&w=1600&q=80" alt="" />
+        <div class="page-hero__overlay"></div>
+      </div>
       <div class="container">
         <span class="pill"><i data-lucide="play-circle" style="width:14px;height:14px"></i> Talleres Rápidos del Huerto</span>
         <h1 class="display">Aprende en minutos</h1>
         <p class="lead">Videos cortos para inspirarte y aprender a cultivar desde cero.</p>
-        <div class="filter-bar" id="filterBar" style="margin-top:2rem">
+        <div class="filter-bar" id="filterBar">
           <button type="button" class="filter-btn is-active" data-filter="Todos">Todos</button>
           <button type="button" class="filter-btn" data-filter="Plantación">Plantación</button>
           <button type="button" class="filter-btn" data-filter="Mantenimiento">Mantenimiento</button>
@@ -27,7 +31,7 @@
         </div>
       </div>
     </section>
-    <section class="section" style="padding-top:0">
+    <section class="section" style="padding-top:2rem">
       <div class="container">
         <div class="video-grid" id="workshopsGrid"></div>
         <div class="cta-panel reveal">

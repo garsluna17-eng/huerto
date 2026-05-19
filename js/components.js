@@ -47,24 +47,28 @@ function renderFooter() {
     </footer>`;
 }
 
-function renderStats() {
-  return HUERTO_DATA.stats
-    .map(
-      (s) => `
-      <div class="stat-item reveal">
-        <span class="stat-value">${s.value}</span>
-        <span class="stat-label">${s.label}</span>
-      </div>`
-    )
-    .join("");
+function renderPageHero(pageKey, innerHtml) {
+  const img = HUERTO_DATA.pageHeroes[pageKey] || HUERTO_DATA.pageHeroes.especies;
+  const narrow = pageKey === "especies" || pageKey === "jornadas" ? " container--narrow" : "";
+  return `
+    <section class="page-hero">
+      <div class="page-hero__bg">
+        <img src="${img}" alt="" />
+        <div class="page-hero__overlay"></div>
+      </div>
+      <div class="container${narrow}">
+        ${innerHtml}
+      </div>
+    </section>`;
 }
 
 function renderPlantCard(plant) {
+  const fallback = "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80";
   return `
     <article class="plant-card reveal" data-search="${plant.common} ${plant.scientific} ${plant.family} ${plant.category}">
       <a href="especies.html#${plant.id}" class="plant-card-link">
         <div class="plant-card-img">
-          <img src="${plant.image}" alt="${plant.common}" loading="lazy" />
+          <img src="${plant.image}" alt="${plant.common}" loading="lazy" onerror="this.src='${fallback}'" />
           <span class="plant-card-badge">${plant.category}</span>
         </div>
         <div class="plant-card-body">

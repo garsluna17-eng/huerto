@@ -41,7 +41,14 @@ function initMobileNav() {
 function initHeaderScroll() {
   const header = document.getElementById("siteHeader");
   if (!header) return;
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  const hasHeroNav = document.body.classList.contains("has-hero-nav");
+  const onScroll = () => {
+    const scrolled = window.scrollY > 24;
+    header.classList.toggle("is-scrolled", scrolled);
+    if (hasHeroNav) {
+      header.classList.toggle("is-over-hero", !scrolled);
+    }
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 }

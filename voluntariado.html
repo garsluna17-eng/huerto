@@ -10,21 +10,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body data-page="voluntariado">
+<body data-page="voluntariado" class="has-hero-nav">
   <div id="site-header"></div>
   <main>
-    <section class="volunteer-hero">
+    <section class="page-hero">
+      <div class="page-hero__bg">
+        <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=1600&q=80" alt="" />
+        <div class="page-hero__overlay"></div>
+      </div>
       <div class="container container--narrow">
         <span class="pill pill--glass">Programa de voluntariado</span>
-        <h1>Únete al Huerto</h1>
-        <p class="lead lead--light" style="margin:0 auto">
-          Forma parte de nuestro equipo. Aprende agricultura sostenible, acumula horas de servicio comunitario y contribuye al medio ambiente del campus.
-        </p>
+        <h1 class="display">Únete al Huerto</h1>
+        <p class="lead">Forma parte de nuestro equipo. Aprende agricultura sostenible, acumula horas de servicio comunitario y contribuye al medio ambiente del campus.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
+        <div class="audience-grid reveal">
+          <div class="audience-card">
+            <h3><i data-lucide="graduation-cap"></i> Estudiante UABC</h3>
+            <p>Si perteneces a la comunidad universitaria, puedes registrar horas de servicio comunitario válidas para tu expediente académico.</p>
+          </div>
+          <div class="audience-card">
+            <h3><i data-lucide="globe"></i> Comunidad externa</h3>
+            <p>Si no eres estudiante UABC, también puedes participar en jornadas y actividades abiertas al público general.</p>
+          </div>
+        </div>
+
         <div class="benefits-grid">
           <div class="benefit-card reveal">
             <i data-lucide="award"></i>
@@ -49,51 +62,34 @@
         <ul class="schedule-list reveal" id="scheduleList"></ul>
 
         <div class="section-header reveal" style="margin-top:3rem;text-align:center">
-          <h2 class="display" style="font-size:1.5rem">Formulario de inscripción</h2>
-          <p class="lead mx-auto">Completa tus datos y te contactaremos para tu primera jornada.</p>
+          <h2 class="display" style="font-size:1.5rem">Inscripción</h2>
+          <p class="lead mx-auto">Elige la opción que corresponda a tu perfil para registrarte en el programa.</p>
         </div>
-        <form class="form-card reveal" id="volunteerForm">
-          <div class="form-group">
-            <label for="nombre">Nombre completo *</label>
-            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" />
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="matricula">Matrícula *</label>
-              <input type="text" id="matricula" name="matricula" required placeholder="12345678" />
-            </div>
-            <div class="form-group">
-              <label for="carrera">Carrera</label>
-              <input type="text" id="carrera" name="carrera" placeholder="Ej. Contaduría" />
+
+        <div class="signup-block reveal">
+          <div class="signup-visual">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80" alt="Voluntarios en el huerto" />
+            <div class="signup-visual__overlay">
+              <p>Manos que siembran futuro: cada jornada construye el huerto que será de toda la FCA.</p>
             </div>
           </div>
-          <div class="form-group">
-            <label for="email">Correo institucional *</label>
-            <input type="email" id="email" name="email" required placeholder="nombre@uabc.edu.mx" />
+          <div class="signup-actions">
+            <div class="signup-card">
+              <h3>Estudiante UABC</h3>
+              <p>Registro para alumnos de la universidad con validez de horas de servicio comunitario.</p>
+              <a href="#" class="btn btn-dark">Inscribirme como estudiante <i data-lucide="arrow-right"></i></a>
+            </div>
+            <div class="signup-card">
+              <h3>Comunidad externa</h3>
+              <p>Registro para personas de fuera de la UABC que deseen participar en el huerto.</p>
+              <a href="#" class="btn btn-ghost">Inscribirme como externo <i data-lucide="external-link"></i></a>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="telefono">Teléfono</label>
-            <input type="tel" id="telefono" name="telefono" placeholder="686 000 0000" />
-          </div>
-          <div class="form-group">
-            <label for="disponibilidad">Disponibilidad</label>
-            <select id="disponibilidad" name="disponibilidad">
-              <option value="">Seleccionar horario</option>
-              <option>Lunes 9:00 – 11:00</option>
-              <option>Miércoles 10:00 – 12:00</option>
-              <option>Viernes 8:00 – 10:00</option>
-              <option>Sábados (quincenal)</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-dark" style="width:100%">
-            <i data-lucide="user-plus"></i> Inscribirme como voluntario
-          </button>
-        </form>
+        </div>
       </div>
     </section>
   </main>
   <div id="site-footer"></div>
-  <div id="formToast" class="form-toast" hidden>¡Inscripción enviada! Te contactaremos pronto.</div>
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="js/data.js"></script>
