@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Especies del Huerto | BioLink UABC</title>
-  <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69af334cd17480f00aa088a8/a093b3dfd_logo.png" type="image/png" />
+  <link rel="icon" href="assets/inscripcion/logo-uabc-fca.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,7 +15,7 @@
   <main>
     <section class="page-hero">
       <div class="page-hero__bg">
-        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80" alt="" />
+        <img src="assets/heroes/hero-jornadas.png" alt="" />
         <div class="page-hero__overlay"></div>
       </div>
       <div class="container container--narrow">
@@ -30,6 +30,13 @@
           <i data-lucide="search"></i>
           <input type="search" id="plantSearch" class="search-input" placeholder="Buscar por nombre, especie o familia..." autocomplete="off" />
         </div>
+        <div class="filter-bar" id="plantFilterBar">
+          <button type="button" class="filter-btn is-active" data-plant-filter="todos">Todas</button>
+          <button type="button" class="filter-btn" data-plant-filter="hortalizas">Hortalizas</button>
+          <button type="button" class="filter-btn" data-plant-filter="hierbas">Hierbas</button>
+          <button type="button" class="filter-btn" data-plant-filter="bulbos">Bulbos</button>
+          <button type="button" class="filter-btn" data-plant-filter="ornamentales">Ornamentales</button>
+        </div>
         <div id="plantsGrid" class="plants-grid"></div>
         <div id="plantsEmpty" class="empty-state" hidden>
           <i data-lucide="flower-2"></i>
@@ -38,11 +45,22 @@
       </div>
     </section>
   </main>
+
+  <div id="plantModal" class="plant-modal" hidden aria-hidden="true">
+    <div class="plant-modal-backdrop" data-close></div>
+    <div class="plant-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="plantModalTitle">
+      <button type="button" class="plant-modal-close" data-close aria-label="Cerrar ficha">
+        <i data-lucide="x"></i>
+      </button>
+      <div id="plantModalContent"></div>
+    </div>
+  </div>
+
   <div id="site-footer"></div>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/components.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
   <script>mountPlantsGrid("plantsGrid");</script>
 </body>
 </html>

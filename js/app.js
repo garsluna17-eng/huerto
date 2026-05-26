@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page;
   if (typeof mountLayout === "function" && page) {
     mountLayout(page);
+  } else if (typeof mountHeroLogos === "function") {
+    mountHeroLogos();
   }
 
   initIcons();
@@ -11,6 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   initSearch();
   initFilters();
+  initPlantFilters();
+  initPlantModal();
+  initStudentSignupModal();
   initVolunteerForm();
 });
 
@@ -76,16 +81,95 @@ function initSearch() {
   if (!input || !grid) return;
 
   input.addEventListener("input", () => {
-    const q = input.value.trim().toLowerCase();
-    grid.querySelectorAll(".plant-card").forEach((card) => {
-      const text = (card.dataset.search || "").toLowerCase();
-      card.style.display = !q || text.includes(q) ? "" : "none";
-    });
-    const visible = [...grid.querySelectorAll(".plant-card")].filter(
-      (c) => c.style.display !== "none"
-    );
-    const empty = document.getElementById("plantsEmpty");
-    if (empty) empty.hidden = visible.length > 0;
+    updatePlantsVisibility();
+  });
+}
+
+function getActivePlantFilter() {
+  const active = document.querySelector("#plantFilterBar .filter-btn.is-active");
+  return active ? active.dataset.plantFilter : "todos";
+}
+
+function updatePlantsVisibility() {
+  const input = document.getElementById("plantSearch");
+  const grid = document.getElementById("plantsGrid");
+  if (!grid) return;
+
+  const q = input ? input.value.trim().toLowerCase() : "";
+  const filter = getActivePlantFilter();
+
+  grid.querySelectorAll(".plant-card").forEach((card) => {
+    const text = (card.dataset.search || "").toLowerCase();
+    const matchesSearch = !q || text.includes(q);
+    const matchesFilter =
+      filter === "todos" || card.dataset.filter === filter;
+    card.hidden = !(matchesSearch && matchesFilter);
+  });
+
+  const visible = [...grid.querySelectorAll(".plant-card")].filter((c) => !c.hidden);
+  const empty = document.getElementById("plantsEmpty");
+  if (empty) empty.hidden = visible.length > 0;
+}
+
+function initPlantFilters() {
+  const bar = document.getElementById("plantFilterBar");
+  if (!bar) return;
+
+  bar.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-plant-filter]");
+    if (!btn) return;
+    bar.querySelectorAll("[data-plant-filter]").forEach((b) => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
+    updatePlantsVisibility();
+  });
+}
+
+function initPlantModal() {
+  const modal = document.getElementById("plantModal");
+  const content = document.getElementById("plantModalContent");
+  const grid = document.getElementById("plantsGrid");
+  if (!modal || !content || !grid || typeof HUERTO_DATA === "undefined") return;
+
+  const open = (id) => {
+    const plant = HUERTO_DATA.plants.find((p) => p.id === id);
+    if (!plant) return;
+    content.innerHTML = renderPlantDetail(plant);
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    history.replaceState(null, "", `#${id}`);
+    initIcons();
+    modal.querySelector(".plant-modal-close")?.focus();
+  };
+
+  const close = () => {
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (location.hash) history.replaceState(null, "", location.pathname);
+  };
+
+  grid.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-plant-id]");
+    if (!card) return;
+    open(card.dataset.plantId);
+  });
+
+  modal.querySelectorAll("[data-close]").forEach((el) => {
+    el.addEventListener("click", close);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+
+  const hash = location.hash.replace("#", "");
+  if (hash) open(hash);
+
+  window.addEventListener("hashchange", () => {
+    const id = location.hash.replace("#", "");
+    if (id) open(id);
+    else if (!modal.hidden) close();
   });
 }
 
@@ -119,6 +203,37 @@ function initVolunteerForm() {
       form.reset();
       setTimeout(() => toast.classList.remove("is-visible"), 4000);
     }
+  });
+}
+
+function initStudentSignupModal() {
+  const trigger = document.getElementById("openStudentSignup");
+  const modal = document.getElementById("studentSignupModal");
+  const content = document.getElementById("studentSignupContent");
+  if (!trigger || !modal || !content || typeof renderStudentSignupModal !== "function") return;
+
+  const open = () => {
+    content.innerHTML = renderStudentSignupModal();
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    initIcons();
+    modal.querySelector(".signup-modal-close")?.focus();
+  };
+
+  const close = () => {
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    trigger.focus();
+  };
+
+  trigger.addEventListener("click", open);
+  modal.querySelectorAll("[data-close-signup]").forEach((el) => {
+    el.addEventListener("click", close);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
   });
 }
 
